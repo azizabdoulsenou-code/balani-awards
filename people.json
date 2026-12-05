@@ -149,5 +149,23 @@
       "GUIDE SPIRITUEL — LOMÉ, TOGO"
     ],
     "attestation_texte": "Le Commissariat Général des Balani Awards lui décerne la présente attestation en reconnaissance de son engagement au service de la préservation et de la transmission du savoir ancestral africain, et de son rayonnement au Togo, dans la sous-région et dans la diaspora."
+  },
+  {
+    "slug": "morris-malik-mouzou",
+    "nom": "Dr Morris Malik MOUZOU",
+    "titre": "Premier Togolais Docteur en Intelligence Artificielle, Conseiller du Président du Conseil de la République Togolaise",
+    "distinction": "Attestation de reconnaissance",
+    "photo": "morris-malik-mouzou.jpg",
+    "presentation": [
+      "Le Dr Morris Malik MOUZOU est le premier Togolais Docteur en Intelligence Artificielle, formé en Chine. Il est Conseiller du Président du Conseil de la République Togolaise et Président du CONIIA, le Conseil International de l'Intelligence Artificielle.",
+      "Il dirige LIKSOFT pour l'Afrique, entreprise basée à Lomé et dotée de bureaux aux États-Unis, en France et au Sénégal. Ancien fonctionnaire des Nations Unies, il est également consultant international en numérique et en intelligence artificielle.",
+      "Pour le Togo, il a créé la Semaine de l'Intelligence Artificielle (SIA) à Lomé. Il a inventé le LIK PC, premier ordinateur Made in Togo, ainsi que les LIKBots, premiers robots Made in Togo dédiés à la santé.",
+      "Nommé Ambassadeur National de Human AI au Togo, il a remporté à Abidjan le Prix Panafricain de l'IA au service du Développement. Il est aujourd'hui considéré comme une référence de l'intelligence artificielle au Togo et en Afrique."
+    ],
+    "attestation_roles": [
+      "PREMIER TOGOLAIS DOCTEUR EN INTELLIGENCE ARTIFICIELLE",
+      "CONSEILLER DU PRÉSIDENT DU CONSEIL · PRÉSIDENT DU CONIIA"
+    ],
+    "attestation_texte": "Le Commissariat Général des Balani Awards lui décerne la présente attestation en reconnaissance de son rôle pionnier dans l'intelligence artificielle au Togo et en Afrique, de ses innovations Made in Togo et de son engagement pour l'essor du numérique sur le continent."
   }
 ]
