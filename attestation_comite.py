@@ -15,9 +15,10 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://azizabdoulsenou-code.github.io/balani-awards/'
 ROLE = "MEMBRE DU COMITÉ D'ORGANISATION"
-TEXTE = ("Le Commissaire Général des Balani Awards lui exprime sa profonde gratitude pour son esprit de "
-         "sacrifice, sa disponibilité et le travail remarquable accompli au sein du Comité d'Organisation. "
-         "Le succès de cette 4ᵉ édition porte aussi sa signature.")
+def texte(salut, prenom):
+    return (f"{salut} {prenom}, par votre esprit de sacrifice, votre disponibilité et le travail remarquable "
+            "que vous avez accompli au sein du Comité d'Organisation, vous avez porté haut la 4ᵉ édition des "
+            "Balani Awards. Recevez ma profonde gratitude : ce succès est aussi le vôtre.")
 TEMPLATE = (ROOT / 'attestation_template.html').read_text(encoding='utf-8')
 
 def img_src(alt):
@@ -80,7 +81,7 @@ footer{{text-align:center;color:#b8ad98;font-size:12px;margin-top:26px;letter-sp
 <footer>Attestation de reconnaissance décernée à {e(nom_affiche)} · © Balani Awards 2026</footer>
 </main></body></html>"""
 
-def attestation(nom_affiche, url, name, out_dir):
+def attestation(nom_affiche, url, name, out_dir, txt):
     q = qrcode.QRCode(error_correction=ERROR_CORRECT_H, box_size=16, border=2)
     q.add_data(url); q.make(fit=True)
     buf = io.BytesIO(); q.make_image(fill_color='#0d0b08', back_color='#fbf6ea').save(buf, 'PNG')
@@ -93,7 +94,7 @@ def attestation(nom_affiche, url, name, out_dir):
     t = t.replace('white-space: nowrap">{{NOM}}</div>', 'white-space: nowrap">' + nom_html + '</div>')
     t = (t.replace('{{NOMSIZE}}', '29' if len(nom_affiche or '') <= 30 else '25')
           .replace('{{NOM}}', html.escape(nom_affiche or 'membre du Comité'))
-          .replace('{{ROLE}}', ROLE).replace('{{TEXTE}}', html.escape(TEXTE)).replace('{{QR}}', qr))
+          .replace('{{ROLE}}', ROLE).replace('{{TEXTE}}', html.escape(txt)).replace('{{QR}}', qr))
     out_dir.mkdir(parents=True, exist_ok=True)
     src = out_dir / f'{name}.html'; src.write_text(t, encoding='utf-8')
     with sync_playwright() as pw:
@@ -110,9 +111,9 @@ if __name__ == '__main__':
     noms = sys.argv[1:]
     if not noms:
         (ROOT / 'merci-exemple.html').write_text(merci_page('Cher', "membre du Comité d'Organisation", 'chaque membre du Comité'), encoding='utf-8')
-        print(attestation(None, BASE + 'merci-exemple.html', 'Attestation_Comite_MODELE_sans_nom', out))
+        print(attestation(None, BASE + 'merci-exemple.html', 'Attestation_Comite_MODELE_sans_nom', out, texte('Cher', "membre du Comité d'Organisation")))
     for n in noms:
         aff, salut, prenom = parse(n)
         slug = 'merci-' + slugify(aff)
         (ROOT / f'{slug}.html').write_text(merci_page(salut, prenom, aff), encoding='utf-8')
-        print(attestation(aff, BASE + slug + '.html', 'Attestation_Comite_' + slugify(aff).replace('-', '_'), out))
+        print(attestation(aff, BASE + slug + '.html', 'Attestation_Comite_' + slugify(aff).replace('-', '_'), out, texte(salut, prenom)))
