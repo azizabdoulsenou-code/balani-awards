@@ -1,0 +1,81 @@
+"""Attestations de MÉRITE (fidélité depuis la 1re édition) + page avec photo et message du Commissaire Général.
+
+Usage : python3 attestation_merite.py   (la liste est dans MERITE ci-dessous)
+Photo : merite-<slug>.jpg à la racine. Page : merite-<slug>.html (non listée sur l'accueil).
+"""
+import base64, html, io
+from pathlib import Path
+from PIL import Image
+import attestation_comite as ac
+
+ROOT = Path(__file__).resolve().parent
+MERITE = [  # (civilité + nom affiché, photo)
+    ("M. Luther BOLY", "merite-luther-boly.jpg"),
+    ("M. Hamed Baki DIANÉ", "merite-hamed-baki-diane.jpg"),
+]
+ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
+
+def texte(salut, prenom):
+    return (f"{salut} {prenom}, dès la première édition, vous avez cru aux Balani Awards, et vous ne les avez "
+            "jamais quittés. Édition après édition, jusqu'à cette 4ᵉ, votre fidélité et votre dévouement ont "
+            "porté ce rêve. Pour cet engagement rare, recevez ma plus profonde gratitude.")
+
+def page(salut, prenom, nom, photo):
+    im = Image.open(ROOT / photo).convert('RGB'); im.thumbnail((1100, 1100))
+    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84)
+    ph = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+    sig, cachet = ac.img_src('Signature'), ac.img_src("Cachet de l'Association Lonni")
+    e = html.escape
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci {e(prenom)} — Balani Awards</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:radial-gradient(120% 70% at 50% 0%,#2a2112 0%,#0d0b08 60%) fixed,#0d0b08;color:#2e271c;font-family:Montserrat,system-ui,sans-serif;min-height:100vh}}
+main{{max-width:600px;margin:0 auto;padding:30px 16px 40px}}
+.brand{{text-align:center;font-weight:800;letter-spacing:.3em;font-size:15px;color:#d8b45a;margin-bottom:20px}}
+.brand span{{display:block;font-weight:500;letter-spacing:.4em;font-size:11px;color:#b8ad98;margin-top:4px}}
+.photo{{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(216,180,90,.35);box-shadow:0 20px 50px rgba(0,0,0,.55)}}
+.photo img{{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}}
+.nom{{text-align:center;font-weight:800;font-size:clamp(20px,5.5vw,26px);color:#8a6a26;margin-top:12px;letter-spacing:.02em}}
+.letter{{background:linear-gradient(135deg,#fdf9ef,#f6eedb);border-radius:16px;border-top:6px solid #c9a24b;padding:26px 24px 26px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}}
+.tag{{display:block;width:max-content;margin:0 auto;font-size:11px;font-weight:700;letter-spacing:.16em;color:#1a1408;background:linear-gradient(90deg,#d8b45a,#f0d98f);padding:7px 14px;border-radius:999px}}
+h1{{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(28px,7vw,36px);color:#15120d;margin:20px 0 12px}}
+p{{font-size:15.5px;line-height:1.75}} p+p{{margin-top:12px}}
+.sign{{margin-top:20px;position:relative;height:120px}}
+.sign img.s{{position:absolute;left:-10px;bottom:22px;width:230px}}
+.sign img.c{{position:absolute;left:170px;bottom:0;width:115px;transform:rotate(-10deg);opacity:.95}}
+.who{{border-top:1px solid #c9a24b;padding-top:8px;max-width:300px}}
+.who b{{display:block;font-size:11px;letter-spacing:.22em;color:#8a6a26}}
+.who span{{font-weight:600;font-size:14px;color:#15120d}}
+footer{{text-align:center;color:#b8ad98;font-size:12px;margin-top:26px;letter-spacing:.08em}}
+</style></head><body><main>
+<div class="brand">BALANI AWARDS<span>DE LA 1ʳᵉ À LA 4ᵉ ÉDITION</span></div>
+<div class="photo"><img src="{ph}" alt="{e(nom)}"></div>
+<section class="letter">
+<span class="tag">ATTESTATION DE MÉRITE</span>
+<div class="nom">{e(nom)}</div>
+<h1>{e(salut)} {e(prenom)},</h1>
+<p>Il y a quatre éditions, les Balani Awards n'étaient encore qu'un rêve. Vous avez fait partie de ceux qui y ont cru dès le premier jour.</p>
+<p>Depuis la première édition, vous avez répondu présent à chaque étape, dans les moments d'enthousiasme comme dans les moments difficiles. Quand d'autres auraient pu se lasser, vous êtes resté. Vous n'avez jamais lâché.</p>
+<p>Quatre éditions plus tard, les Balani Awards ont grandi, et une part de ce chemin porte votre empreinte. Votre fidélité, votre loyauté et votre dévouement sont un exemple pour toute l'équipe.</p>
+<p>Cette attestation de mérite n'est qu'un modeste témoignage de tout ce que nous vous devons. Du fond du cœur, merci.</p>
+<p>Avec toute ma gratitude et ma reconnaissance,</p>
+<div class="sign"><img class="s" src="{sig}" alt="Signature"><img class="c" src="{cachet}" alt="Cachet"></div>
+<div class="who"><b>LE COMMISSAIRE GÉNÉRAL</b><span>Dr Abdoul Rasack TRAORÉ</span></div>
+</section>
+<footer>© Balani Awards 2026</footer>
+</main></body></html>"""
+
+if __name__ == '__main__':
+    out = ROOT.parent / 'attestations_merite'
+    ac.ROLE = ROLE
+    ac.TEMPLATE = (ac.TEMPLATE.replace('DE RECONNAISSANCE', 'DE MÉRITE')
+                   .replace('Attestation de reconnaissance', 'Attestation de mérite'))
+    for n, photo in MERITE:
+        aff, salut, prenom = ac.parse(n)
+        slug = 'merite-' + ac.slugify(aff)
+        (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, photo), encoding='utf-8')
+        print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Merite_' + ac.slugify(aff).replace('-', '_'),
+                             out, texte(salut, prenom)))
