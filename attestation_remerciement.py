@@ -9,20 +9,23 @@ import attestation_merite as am
 
 ROOT = Path(__file__).resolve().parent
 REMERCIEMENTS = [  # (civilité + nom, fonction, photo)
-    ("Mme Iklass PARÉ", "PDG d'Iklass Communication", "merci-partenaire-iklass-pare.jpg"),
+    ("Mme Iklass PARÉ", "PDG IKLASS COMMUNICATION", "merci-partenaire-iklass-pare.jpg"),
 ]
+
+SALUTATION = "Madame la PDG d'Iklass Communication"
 
 def texte(salut, prenom):
-    return (f"{salut} {prenom}, par votre accompagnement attentionné et votre soutien précieux, vous avez "
-            "contribué de manière décisive à la réussite de cette 4ᵉ édition des Balani Awards. Votre confiance "
-            "nous honore : recevez ma plus sincère et profonde gratitude.")
+    return ("Madame la PDG d'Iklass Communication, par l'accompagnement constant et le soutien précieux que vous "
+            "avez apportés aux Balani Awards, vous avez contribué de manière décisive à la réussite de cette "
+            "4ᵉ édition. Veuillez recevoir l'expression de ma profonde gratitude.")
 
 PARAS = [
-    "Certaines rencontres changent le cours d'une aventure. La vôtre en fait partie.",
-    "Tout au long de la préparation de cette 4ᵉ édition des Balani Awards, vous avez été à nos côtés. Avec Iklass Communication, vous nous avez accompagnés avec professionnalisme, générosité et une rare bienveillance.",
-    "Votre soutien a été bien plus qu'une aide : c'était un acte de confiance. Vous avez cru en notre vision et vous l'avez aidée à briller. Une part de la lumière de cette édition vous revient.",
-    "Au nom de toute l'équipe des Balani Awards, je vous dis merci, du fond du cœur.",
+    "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'à Iklass Communication, mes plus sincères remerciements.",
+    "Tout au long de la préparation de cette 4ᵉ édition, en votre qualité de PDG d'Iklass Communication, vous avez accompagné notre organisation avec un professionnalisme, une générosité et une constance remarquables.",
+    "Votre soutien a été bien plus qu'une contribution : il a été un véritable gage de confiance. En croyant en notre vision, vous lui avez permis de prendre toute sa dimension, et une part de la réussite de cette édition vous revient.",
+    "Les Balani Awards sont honorés de compter Iklass Communication parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
 ]
+CLOTURE = "Veuillez agréer, Madame la PDG, l'expression de ma haute considération et de ma profonde gratitude."
 
 if __name__ == '__main__':
     out = ROOT.parent / 'attestations_remerciement'
@@ -33,6 +36,6 @@ if __name__ == '__main__':
         ac.ROLE = fonction.upper()
         slug = 'merci-partenaire-' + ac.slugify(aff)
         (ROOT / f'{slug}.html').write_text(am.page(salut, prenom, aff, photo, PARAS, "ATTESTATION DE REMERCIEMENT",
-                                                   "4ᵉ ÉDITION · 2026", fonction), encoding='utf-8')
+                                                   "4ᵉ ÉDITION · 2026", fonction, SALUTATION, CLOTURE), encoding='utf-8')
         print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Remerciement_' + ac.slugify(aff).replace('-', '_'),
                              out, texte(salut, prenom)))

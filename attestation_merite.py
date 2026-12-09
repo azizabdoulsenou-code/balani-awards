@@ -28,7 +28,8 @@ MERITE_PARAS = [
 ]
 
 def page(salut, prenom, nom, photo, paras=MERITE_PARAS, tag="ATTESTATION DE MÉRITE",
-         sous_titre="DE LA 1ʳᵉ À LA 4ᵉ ÉDITION", fonction=""):
+         sous_titre="DE LA 1ʳᵉ À LA 4ᵉ ÉDITION", fonction="", salutation="",
+         cloture="Avec toute ma gratitude et ma reconnaissance,"):
     im = Image.open(ROOT / photo).convert('RGB'); im.thumbnail((1100, 1100))
     buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84)
     ph = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
@@ -66,9 +67,9 @@ footer{{text-align:center;color:#b8ad98;font-size:12px;margin-top:26px;letter-sp
 <section class="letter">
 <span class="tag">{e(tag)}</span>
 <div class="nom">{e(nom)}</div>{('<div class="fn">' + e(fonction) + '</div>') if fonction else ''}
-<h1>{e(salut)} {e(prenom)},</h1>
+<h1>{e(salutation or (salut + " " + prenom))},</h1>
 {''.join('<p>' + e(x) + '</p>' for x in paras)}
-<p>Avec toute ma gratitude et ma reconnaissance,</p>
+<p>{e(cloture)}</p>
 <div class="sign"><img class="s" src="{sig}" alt="Signature"><img class="c" src="{cachet}" alt="Cachet"></div>
 <div class="who"><b>LE COMMISSAIRE GÉNÉRAL</b><span>Dr Abdoul Rasack TRAORÉ</span></div>
 </section>
