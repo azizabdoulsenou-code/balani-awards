@@ -40,6 +40,19 @@ REMERCIEMENTS = [
              "Les Balani Awards sont fiers de vous compter parmi leurs soutiens, et formulent le vœu que ce compagnonnage se poursuive lors des prochaines éditions.",
          ],
          cloture=CLOTURE_TPL.format("Camarade")),
+    dict(nom="M. Daouda OUEDRAOGO", fonction="PDG VERITAS GROUP INTERNATIONAL",
+         photo="merci-partenaire-daouda-ouedraogo.jpg",
+         salutation="Camarade PDG VERITAS GROUP INTERNATIONAL",
+         texte=("Camarade PDG VERITAS GROUP INTERNATIONAL, par votre accompagnement inestimable et votre soutien "
+                "constant, vous avez contribué de manière décisive à la réussite de cette 4ᵉ édition des Balani "
+                "Awards. Veuillez recevoir l'expression de ma profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'à Veritas Group International, mes plus sincères remerciements.",
+             "Tout au long de cette 4ᵉ édition, en votre qualité de PDG VERITAS GROUP INTERNATIONAL, vous nous avez apporté un accompagnement inestimable, avec une générosité et une constance qui nous ont profondément touchés.",
+             "Votre soutien a été bien plus qu'une contribution : il a été un véritable gage de confiance. En croyant en notre vision, vous lui avez permis de prendre toute sa dimension, et une part de la réussite de cette édition vous revient.",
+             "Les Balani Awards sont honorés de compter Veritas Group International parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
+         ],
+         cloture=CLOTURE_TPL.format("Camarade PDG")),
 ]
 
 if __name__ == '__main__':
