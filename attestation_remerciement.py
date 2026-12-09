@@ -27,7 +27,7 @@ REMERCIEMENTS = [
              "Les Balani Awards sont honorés de compter Iklass Communication parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture=CLOTURE_TPL.format("Camarade PDG")),
-    dict(nom="M. Ibrahim OUEDRAOGO", fonction="MÉCÈNE DES BALANI AWARDS · GRAND SOUTIEN DE LA CULTURE",
+    dict(nom="M. Ibrahim OUEDRAOGO", fonction="OPÉRATEUR ÉCONOMIQUE · MÉCÈNE DES BALANI AWARDS",
          photo=None,
          salutation="Camarade Ibrahim OUEDRAOGO",
          texte=("Camarade Ibrahim OUEDRAOGO, par votre précieux soutien et votre générosité envers la culture, vous "
@@ -35,7 +35,7 @@ REMERCIEMENTS = [
                 "4ᵉ édition. Veuillez recevoir l'expression de ma profonde gratitude."),
          paras=[
              "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser mes plus sincères remerciements.",
-             "Grand mécène de la culture, vous soutenez avec constance les initiatives qui font vivre et rayonner nos talents. Cette année, vous avez choisi d'accompagner les Balani Awards, et votre soutien a été déterminant pour la réussite de cette 4ᵉ édition.",
+             "Opérateur économique et grand mécène de la culture, vous soutenez avec constance les initiatives qui font vivre et rayonner nos talents. Cette année, vous avez choisi d'accompagner les Balani Awards, et votre soutien a été déterminant pour la réussite de cette 4ᵉ édition.",
              "Votre générosité n'est pas seulement un appui : c'est un acte de foi en la culture et en celles et ceux qui la portent. Elle nous honore, et elle nous engage à faire toujours mieux.",
              "Les Balani Awards sont fiers de vous compter parmi leurs soutiens, et formulent le vœu que ce compagnonnage se poursuive lors des prochaines éditions.",
          ],
