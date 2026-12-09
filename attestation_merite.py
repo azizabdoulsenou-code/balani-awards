@@ -10,7 +10,7 @@ import attestation_comite as ac
 
 ROOT = Path(__file__).resolve().parent
 MERITE = [  # (civilité + nom affiché, photo)
-    ("M. Luther BOLY", "merite-luther-boly.jpg"),
+    ("M. Al-hoéni Luther Meshak BOLY", "merite-luther-boly.jpg"),
     ("M. Hamed Baki DIANÉ", "merite-hamed-baki-diane.jpg"),
 ]
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"

@@ -9,7 +9,7 @@ import attestation_merite as am
 
 ROOT = Path(__file__).resolve().parent
 REMERCIEMENTS = [  # (civilité + nom, fonction, photo)
-    ("Mme Iklass PARÉ", "PDG IKLASS COMMUNICATION", "merci-partenaire-iklass-pare.jpg"),
+    ("Mme Iklass Firdaous Faizatou PARÉ", "PDG IKLASS COMMUNICATION", "merci-partenaire-iklass-pare.jpg"),
 ]
 
 SALUTATION = "Camarade PDG IKLASS COMMUNICATION"
