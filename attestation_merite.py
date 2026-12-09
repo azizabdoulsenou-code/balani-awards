@@ -30,9 +30,11 @@ MERITE_PARAS = [
 def page(salut, prenom, nom, photo, paras=MERITE_PARAS, tag="ATTESTATION DE MÉRITE",
          sous_titre="DE LA 1ʳᵉ À LA 4ᵉ ÉDITION", fonction="", salutation="",
          cloture="Avec toute ma gratitude et ma reconnaissance,"):
-    im = Image.open(ROOT / photo).convert('RGB'); im.thumbnail((1100, 1100))
-    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84)
-    ph = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+    ph = ''
+    if photo:
+        im = Image.open(ROOT / photo).convert('RGB'); im.thumbnail((1100, 1100))
+        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84)
+        ph = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
     sig, cachet = ac.img_src('Signature'), ac.img_src("Cachet de l'Association Lonni")
     e = html.escape
     return f"""<!DOCTYPE html>
@@ -63,7 +65,7 @@ p{{font-size:15.5px;line-height:1.75}} p+p{{margin-top:12px}}
 footer{{text-align:center;color:#b8ad98;font-size:12px;margin-top:26px;letter-spacing:.08em}}
 </style></head><body><main>
 <div class="brand">BALANI AWARDS<span>{e(sous_titre)}</span></div>
-<div class="photo"><img src="{ph}" alt="{e(nom)}"></div>
+{('<div class="photo"><img src="' + ph + '" alt="' + e(nom) + '"></div>') if ph else ''}
 <section class="letter">
 <span class="tag">{e(tag)}</span>
 <div class="nom">{e(nom)}</div>{('<div class="fn">' + e(fonction) + '</div>') if fonction else ''}
