@@ -12,10 +12,10 @@ REMERCIEMENTS = [  # (civilité + nom, fonction, photo)
     ("Mme Iklass PARÉ", "PDG IKLASS COMMUNICATION", "merci-partenaire-iklass-pare.jpg"),
 ]
 
-SALUTATION = "Madame la PDG d'Iklass Communication"
+SALUTATION = "Camarade PDG d'Iklass Communication"
 
 def texte(salut, prenom):
-    return ("Madame la PDG d'Iklass Communication, par l'accompagnement constant et le soutien précieux que vous "
+    return ("Camarade PDG d'Iklass Communication, par l'accompagnement constant et le soutien précieux que vous "
             "avez apportés aux Balani Awards, vous avez contribué de manière décisive à la réussite de cette "
             "4ᵉ édition. Veuillez recevoir l'expression de ma profonde gratitude.")
 
@@ -25,7 +25,7 @@ PARAS = [
     "Votre soutien a été bien plus qu'une contribution : il a été un véritable gage de confiance. En croyant en notre vision, vous lui avez permis de prendre toute sa dimension, et une part de la réussite de cette édition vous revient.",
     "Les Balani Awards sont honorés de compter Iklass Communication parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
 ]
-CLOTURE = "Veuillez agréer, Madame la PDG, l'expression de ma haute considération et de ma profonde gratitude."
+CLOTURE = "Veuillez agréer, Camarade PDG, l'expression de ma haute considération et de ma profonde gratitude."
 
 if __name__ == '__main__':
     out = ROOT.parent / 'attestations_remerciement'
