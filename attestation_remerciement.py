@@ -12,16 +12,16 @@ REMERCIEMENTS = [  # (civilité + nom, fonction, photo)
     ("Mme Iklass PARÉ", "PDG IKLASS COMMUNICATION", "merci-partenaire-iklass-pare.jpg"),
 ]
 
-SALUTATION = "Camarade PDG d'Iklass Communication"
+SALUTATION = "Camarade PDG IKLASS COMMUNICATION"
 
 def texte(salut, prenom):
-    return ("Camarade PDG d'Iklass Communication, par l'accompagnement constant et le soutien précieux que vous "
+    return ("Camarade PDG IKLASS COMMUNICATION, par l'accompagnement constant et le soutien précieux que vous "
             "avez apportés aux Balani Awards, vous avez contribué de manière décisive à la réussite de cette "
             "4ᵉ édition. Veuillez recevoir l'expression de ma profonde gratitude.")
 
 PARAS = [
     "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'à Iklass Communication, mes plus sincères remerciements.",
-    "Tout au long de la préparation de cette 4ᵉ édition, en votre qualité de PDG d'Iklass Communication, vous avez accompagné notre organisation avec un professionnalisme, une générosité et une constance remarquables.",
+    "Tout au long de la préparation de cette 4ᵉ édition, en votre qualité de PDG IKLASS COMMUNICATION, vous avez accompagné notre organisation avec un professionnalisme, une générosité et une constance remarquables.",
     "Votre soutien a été bien plus qu'une contribution : il a été un véritable gage de confiance. En croyant en notre vision, vous lui avez permis de prendre toute sa dimension, et une part de la réussite de cette édition vous revient.",
     "Les Balani Awards sont honorés de compter Iklass Communication parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
 ]
