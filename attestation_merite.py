@@ -20,7 +20,15 @@ def texte(salut, prenom):
             "jamais quittés. Édition après édition, jusqu'à cette 4ᵉ, votre fidélité et votre dévouement ont "
             "porté ce rêve. Pour cet engagement rare, recevez ma plus profonde gratitude.")
 
-def page(salut, prenom, nom, photo):
+MERITE_PARAS = [
+    "Il y a quatre éditions, les Balani Awards n'étaient encore qu'un rêve. Vous avez fait partie de ceux qui y ont cru dès le premier jour.",
+    "Depuis la première édition, vous avez répondu présent à chaque étape, dans les moments d'enthousiasme comme dans les moments difficiles. Quand d'autres auraient pu se lasser, vous êtes resté. Vous n'avez jamais lâché.",
+    "Quatre éditions plus tard, les Balani Awards ont grandi, et une part de ce chemin porte votre empreinte. Votre fidélité, votre loyauté et votre dévouement sont un exemple pour toute l'équipe.",
+    "Cette attestation de mérite n'est qu'un modeste témoignage de tout ce que nous vous devons. Du fond du cœur, merci.",
+]
+
+def page(salut, prenom, nom, photo, paras=MERITE_PARAS, tag="ATTESTATION DE MÉRITE",
+         sous_titre="DE LA 1ʳᵉ À LA 4ᵉ ÉDITION", fonction=""):
     im = Image.open(ROOT / photo).convert('RGB'); im.thumbnail((1100, 1100))
     buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84)
     ph = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
@@ -38,6 +46,8 @@ main{{max-width:600px;margin:0 auto;padding:30px 16px 40px}}
 .brand span{{display:block;font-weight:500;letter-spacing:.4em;font-size:11px;color:#b8ad98;margin-top:4px}}
 .photo{{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(216,180,90,.35);box-shadow:0 20px 50px rgba(0,0,0,.55)}}
 .photo img{{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}}
+
+.fn{{text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6b5a3a;margin-top:4px;text-transform:uppercase}}
 .nom{{text-align:center;font-weight:800;font-size:clamp(20px,5.5vw,26px);color:#8a6a26;margin-top:12px;letter-spacing:.02em}}
 .letter{{background:linear-gradient(135deg,#fdf9ef,#f6eedb);border-radius:16px;border-top:6px solid #c9a24b;padding:26px 24px 26px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}}
 .tag{{display:block;width:max-content;margin:0 auto;font-size:11px;font-weight:700;letter-spacing:.16em;color:#1a1408;background:linear-gradient(90deg,#d8b45a,#f0d98f);padding:7px 14px;border-radius:999px}}
@@ -51,16 +61,13 @@ p{{font-size:15.5px;line-height:1.75}} p+p{{margin-top:12px}}
 .who span{{font-weight:600;font-size:14px;color:#15120d}}
 footer{{text-align:center;color:#b8ad98;font-size:12px;margin-top:26px;letter-spacing:.08em}}
 </style></head><body><main>
-<div class="brand">BALANI AWARDS<span>DE LA 1ʳᵉ À LA 4ᵉ ÉDITION</span></div>
+<div class="brand">BALANI AWARDS<span>{e(sous_titre)}</span></div>
 <div class="photo"><img src="{ph}" alt="{e(nom)}"></div>
 <section class="letter">
-<span class="tag">ATTESTATION DE MÉRITE</span>
-<div class="nom">{e(nom)}</div>
+<span class="tag">{e(tag)}</span>
+<div class="nom">{e(nom)}</div>{('<div class="fn">' + e(fonction) + '</div>') if fonction else ''}
 <h1>{e(salut)} {e(prenom)},</h1>
-<p>Il y a quatre éditions, les Balani Awards n'étaient encore qu'un rêve. Vous avez fait partie de ceux qui y ont cru dès le premier jour.</p>
-<p>Depuis la première édition, vous avez répondu présent à chaque étape, dans les moments d'enthousiasme comme dans les moments difficiles. Quand d'autres auraient pu se lasser, vous êtes resté. Vous n'avez jamais lâché.</p>
-<p>Quatre éditions plus tard, les Balani Awards ont grandi, et une part de ce chemin porte votre empreinte. Votre fidélité, votre loyauté et votre dévouement sont un exemple pour toute l'équipe.</p>
-<p>Cette attestation de mérite n'est qu'un modeste témoignage de tout ce que nous vous devons. Du fond du cœur, merci.</p>
+{''.join('<p>' + e(x) + '</p>' for x in paras)}
 <p>Avec toute ma gratitude et ma reconnaissance,</p>
 <div class="sign"><img class="s" src="{sig}" alt="Signature"><img class="c" src="{cachet}" alt="Cachet"></div>
 <div class="who"><b>LE COMMISSAIRE GÉNÉRAL</b><span>Dr Abdoul Rasack TRAORÉ</span></div>
