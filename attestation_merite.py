@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 MERITE = [  # (civilité + nom affiché, photo)
     ("M. Al-hoéni Luther Meshak BOLY", "merite-luther-boly.jpg"),
     ("M. Hamed Baki DIANÉ", "merite-hamed-baki-diane.jpg"),
+    ("M. Abdoul Aziz SENOU", "merite-abdoul-aziz-senou.jpg"),
 ]
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
 
