@@ -53,6 +53,36 @@ REMERCIEMENTS = [
              "Les Balani Awards sont honorés de compter Veritas Group International parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture=CLOTURE_TPL.format("Camarade PDG")),
+    dict(nom="M. Siaka COULIBALY",
+         fonction="Conseiller Technique du Gouverneur de la région du Guiriko · Entrepreneur culturel · Promoteur du festival Allons à Bobo",
+         role="CONSEILLER TECHNIQUE DU GOUVERNEUR DE LA RÉGION DU GUIRIKO<br>ENTREPRENEUR CULTUREL · PROMOTEUR DU FESTIVAL ALLONS À BOBO",
+         photo=None,
+         salutation="Camarade Conseiller Technique",
+         texte=("Camarade Conseiller Technique, par votre engagement en faveur de la culture et votre précieux "
+                "accompagnement, vous avez contribué à la réussite de cette 4ᵉ édition des Balani Awards. "
+                "Veuillez recevoir l'expression de ma profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser mes plus sincères remerciements.",
+             "Entrepreneur culturel, Conseiller Technique du Gouverneur de la région du Guiriko et promoteur du festival de musique « Allons à Bobo », vous êtes un acteur engagé de la vie culturelle de notre région.",
+             "Votre accompagnement de cette 4ᵉ édition a été un soutien précieux. En croyant en notre vision, vous avez contribué à faire rayonner les talents du Guiriko et à donner aux Balani Awards toute leur dimension.",
+             "Les Balani Awards vous en sont profondément reconnaissants, et formulent le vœu que cette collaboration se poursuive lors des prochaines éditions.",
+         ],
+         cloture=CLOTURE_TPL.format("Camarade Conseiller Technique")),
+    dict(nom="M. Boukary MALGOUBRI",
+         fonction="Directeur Régional de la Communication, de la Culture, des Arts et du Tourisme du Guiriko",
+         role="DIRECTEUR RÉGIONAL DE LA COMMUNICATION, DE LA CULTURE,<br>DES ARTS ET DU TOURISME DU GUIRIKO",
+         photo=None,
+         salutation="Camarade Directeur Régional",
+         texte=("Camarade Directeur Régional, par votre accompagnement institutionnel et votre soutien constant à "
+                "la culture, vous avez contribué de manière décisive à la réussite de cette 4ᵉ édition des Balani "
+                "Awards. Veuillez recevoir l'expression de ma profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser mes plus sincères remerciements.",
+             "En votre qualité de Directeur Régional de la Communication, de la Culture, des Arts et du Tourisme du Guiriko, vous avez apporté aux Balani Awards un accompagnement attentif et un soutien institutionnel précieux.",
+             "Votre engagement en faveur de la culture et des artistes de notre région a largement contribué à la réussite de cette 4ᵉ édition. Une part de ce succès vous revient.",
+             "Les Balani Awards vous en sont profondément reconnaissants, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
+         ],
+         cloture=CLOTURE_TPL.format("Camarade Directeur Régional")),
 ]
 
 if __name__ == '__main__':
@@ -65,7 +95,7 @@ if __name__ == '__main__':
         s = ac.slugify(aff)
         if seuls and s not in seuls:
             continue
-        ac.ROLE = r['fonction']
+        ac.ROLE = r.get('role', r['fonction'])
         slug = 'merci-partenaire-' + s
         (ROOT / f'{slug}.html').write_text(am.page(salut, prenom, aff, r['photo'], r['paras'], "ATTESTATION DE REMERCIEMENT",
                                                    "4ᵉ ÉDITION · 2026", r['fonction'], r['salutation'], r['cloture']),
