@@ -83,6 +83,19 @@ REMERCIEMENTS = [
              "Les Balani Awards vous en sont profondément reconnaissants, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture=CLOTURE_TPL.format("Camarade Directeur Régional")),
+    dict(nom="M. Sonde Issa TRAORE", fonction="PDG SIT ÉLECTRIQUE",
+         photo=None,
+         salutation="Camarade PDG SIT ÉLECTRIQUE",
+         texte=("Camarade PDG SIT ÉLECTRIQUE, par votre précieux soutien et votre accompagnement généreux, vous "
+                "avez contribué de manière décisive à la réussite de cette 4ᵉ édition des Balani Awards. Veuillez "
+                "recevoir l'expression de ma profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'à SIT ÉLECTRIQUE, mes plus sincères remerciements.",
+             "À la tête de SIT ÉLECTRIQUE, entreprise spécialisée dans la vente d'appareils électroniques, de téléphones portables et d'accessoires à Bobo-Dioulasso, vous contribuez chaque jour au dynamisme économique de notre ville.",
+             "En choisissant d'accompagner cette 4ᵉ édition, vous avez montré que l'entreprise et la culture peuvent avancer main dans la main. Votre soutien a été un véritable gage de confiance, et une part de la réussite de cette édition vous revient.",
+             "Les Balani Awards sont honorés de compter SIT ÉLECTRIQUE parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
+         ],
+         cloture=CLOTURE_TPL.format("Camarade PDG")),
 ]
 
 if __name__ == '__main__':
