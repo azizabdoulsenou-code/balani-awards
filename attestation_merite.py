@@ -67,9 +67,20 @@ MERITE = [  # (civilité + nom affiché, photo)
              "Cette attestation de mérite est le témoignage de notre profonde reconnaissance. Les Balani Awards forment le vœu que ce partenariat se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture="Veuillez agréer, Camarade DG, l'expression de ma haute considération et de ma profonde gratitude."),
-    dict(nom="Dr Yacouba GUIBO", photo=None, style="engagement", salutation="Cher Docteur",
-         fonction="Fondateur du Complexe Scolaire TOULO à Tougan",
-         role="FONDATEUR DU COMPLEXE SCOLAIRE TOULO À TOUGAN<br>" + "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="Dr Yacouba GUIBO", photo=None,
+         salutation="Camarade Fondateur du Complexe Scolaire TOULO",
+         fonction="Fondateur du Complexe Scolaire TOULO à Tougan · Partenaire traditionnel des Balani Awards",
+         role="FONDATEUR DU COMPLEXE SCOLAIRE TOULO À TOUGAN<br>" + "PARTENAIRE TRADITIONNEL DES BALANI AWARDS · DEPUIS LA 1ʳᵉ ÉDITION",
+         texte=("Camarade Fondateur du Complexe Scolaire TOULO, partenaire traditionnel des Balani Awards depuis la "
+                "première édition, vous nous avez accompagnés avec une fidélité constante, édition après édition, "
+                "jusqu'à cette 4ᵉ. Pour cet engagement rare, recevez ma plus profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'au Complexe Scolaire TOULO, nos plus sincères remerciements.",
+             "Depuis la toute première édition, vous vous tenez aux côtés des Balani Awards. Édition après édition, votre accompagnement ne s'est jamais démenti, et vous êtes devenu un partenaire traditionnel de notre aventure.",
+             "Une telle fidélité est rare. Elle témoigne d'une confiance profonde dans notre vision, et une part de chacune de nos réussites, jusqu'à cette 4ᵉ édition, vous revient.",
+             "Cette attestation de mérite est le témoignage de notre profonde reconnaissance. Les Balani Awards forment le vœu que ce partenariat se poursuive et se renforce lors des prochaines éditions.",
+         ],
+         cloture="Veuillez agréer, Camarade Fondateur, l'expression de ma haute considération et de ma profonde gratitude."),
 ]
 ROLE_ENGAGEMENT = "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
