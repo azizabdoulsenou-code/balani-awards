@@ -110,6 +110,20 @@ REMERCIEMENTS = [
              "Les Balani Awards vous rendent un hommage respectueux, ainsi qu'à l'ensemble des hommes et des femmes engagés à vos côtés pour la sécurité de notre patrie.",
          ],
          cloture="Veuillez agréer, mon Commandant, l'expression de ma très haute considération et de mon profond respect."),
+    dict(nom="M. Omar TRAORÉ", titre="RECONNAISSANCE",
+         fonction="Chargé de Mission à la Présidence du Faso", role="CHARGÉ DE MISSION À LA PRÉSIDENCE DU FASO",
+         photo=None,
+         salutation="Camarade Chargé de Mission",
+         texte=("Camarade Chargé de Mission, pour votre engagement constant en faveur du développement de la région "
+                "du Guiriko et pour votre action déterminante au service du rayonnement du Kénédougou, recevez "
+                "l'expression de ma profonde gratitude et de mon plus grand respect."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, avec tout le respect qui sied à votre rang et à vos hautes fonctions, l'expression de notre profonde gratitude.",
+             "En votre qualité de Chargé de Mission à la Présidence du Faso, vous vous investissez avec constance pour le développement de la région du Guiriko en général, et pour le rayonnement de la province du Kénédougou en particulier.",
+             "Votre engagement au service du développement de notre région est une source d'inspiration. Il contribue à créer les conditions dans lesquelles des initiatives comme les Balani Awards peuvent grandir et rayonner.",
+             "Les Balani Awards vous rendent un hommage respectueux, et forment le vœu de vous compter encore à leurs côtés lors des prochaines éditions.",
+         ],
+         cloture="Veuillez agréer, Camarade Chargé de Mission, l'expression de ma très haute considération et de mon profond respect."),
 ]
 
 if __name__ == '__main__':
