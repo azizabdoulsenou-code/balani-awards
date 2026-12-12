@@ -39,6 +39,8 @@ MERITE = [  # (civilité + nom affiché, photo)
          salutation="Camarade Haut-Commissaire",
          role="HAUT-COMMISSAIRE DE LA PROVINCE DU KÉNÉDOUGOU<br>ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
     dict(nom="M. Abdoul Karim DIASSO", photo=None, style="engagement"),
+    dict(nom="M. Luc BAMBARA", photo=None, style="engagement", fonction="Promoteur du Festival Voix du Faso au Canada",
+         role="PROMOTEUR DU FESTIVAL VOIX DU FASO AU CANADA<br>" + "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
 ]
 ROLE_ENGAGEMENT = "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"

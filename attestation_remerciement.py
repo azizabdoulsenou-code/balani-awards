@@ -96,12 +96,25 @@ REMERCIEMENTS = [
              "Les Balani Awards sont honorés de compter SIT ÉLECTRIQUE parmi leurs partenaires, et formulent le vœu que cette collaboration se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture=CLOTURE_TPL.format("Camarade PDG")),
+    dict(nom="Commandant WATTAO", titre="RECONNAISSANCE",
+         fonction="Chef d'escadron de la FORSATEC", role="CHEF D'ESCADRON DE LA FORSATEC",
+         photo=None,
+         salutation="Mon Commandant",
+         texte=("Mon Commandant, pour votre engagement sans faille et le remarquable travail de sécurisation "
+                "accompli avec vos hommes sur l'ensemble du territoire national, au service de la paix et de la "
+                "quiétude des populations, recevez l'expression de ma profonde gratitude et de mon plus grand respect."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, avec tout le respect qui sied à votre rang et à votre mission, l'expression de notre profonde gratitude.",
+             "En votre qualité de Chef d'escadron de la FORSATEC, vous conduisez avec vos hommes un travail de sécurisation remarquable sur l'ensemble du territoire national. Par votre courage, votre abnégation et votre sens du devoir, vous contribuez chaque jour à préserver la paix et la quiétude des populations.",
+             "C'est grâce à cet engagement de tous les instants que des événements comme les Balani Awards peuvent se tenir dans la sérénité, et que la culture peut continuer de rassembler et de faire rayonner notre pays.",
+             "Les Balani Awards vous rendent un hommage respectueux, ainsi qu'à l'ensemble des hommes et des femmes engagés à vos côtés pour la sécurité de notre patrie.",
+         ],
+         cloture="Veuillez agréer, mon Commandant, l'expression de ma très haute considération et de mon profond respect."),
 ]
 
 if __name__ == '__main__':
     out = ROOT.parent / 'attestations_remerciement'
-    ac.TEMPLATE = (ac.TEMPLATE.replace('DE RECONNAISSANCE', 'DE REMERCIEMENT')
-                   .replace('Attestation de reconnaissance', 'Attestation de remerciement'))
+    BASE_TEMPLATE = ac.TEMPLATE
     seuls = sys.argv[1:]
     for r in REMERCIEMENTS:
         aff, salut, prenom = ac.parse(r['nom'])
@@ -109,8 +122,11 @@ if __name__ == '__main__':
         if seuls and s not in seuls:
             continue
         ac.ROLE = r.get('role', r['fonction'])
+        titre = r.get('titre', 'REMERCIEMENT')
+        ac.TEMPLATE = (BASE_TEMPLATE.replace('DE RECONNAISSANCE', 'DE ' + titre)
+                       .replace('Attestation de reconnaissance', 'Attestation de ' + titre.lower()))
         slug = 'merci-partenaire-' + s
-        (ROOT / f'{slug}.html').write_text(am.page(salut, prenom, aff, r['photo'], r['paras'], "ATTESTATION DE REMERCIEMENT",
+        (ROOT / f'{slug}.html').write_text(am.page(salut, prenom, aff, r['photo'], r['paras'], "ATTESTATION DE " + r.get('titre', 'REMERCIEMENT'),
                                                    "4ᵉ ÉDITION · 2026", r['fonction'], r['salutation'], r['cloture']),
                                            encoding='utf-8')
-        print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Remerciement_' + s.replace('-', '_'), out, r['texte']))
+        print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_' + r.get('titre', 'REMERCIEMENT').capitalize() + '_' + s.replace('-', '_'), out, r['texte']))
