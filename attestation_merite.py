@@ -13,6 +13,16 @@ MERITE = [  # (civilité + nom affiché, photo)
     ("M. Al-hoéni Luther Meshak BOLY", "merite-luther-boly.jpg"),
     ("M. Hamed Baki DIANÉ", "merite-hamed-baki-diane.jpg"),
     ("M. Abdoul Aziz SENOU", "merite-abdoul-aziz-senou.jpg"),
+    # 12/12 : accompagnement multiple depuis la 1re édition (texte « multiple »), pas de photo fournie
+    dict(nom="Association Woka Kuma", photo=None, accord="s", multiple=True,
+         salutation="Chers membres de l'Association Woka Kuma"),
+    dict(nom="M. Omar PARE", photo=None, multiple=True, fonction="dit « Le Monument »",
+         role="DIT « LE MONUMENT »<br>" + "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
+    dict(nom="M. Dramane TRAORÉ", photo=None, multiple=True, fonction="dit « Paolo »",
+         role="DIT « PAOLO »<br>" + "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
+    dict(nom="Mme Mawa TRAORÉ", photo=None, accord="e", multiple=True, fonction="PDG Restaurant Cactus Atiéké Super",
+         role="PDG RESTAURANT CACTUS ATIÉKÉ SUPER<br>" + "FIDÈLE ACTRICE DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
+    dict(nom="M. Drissa BARRO", photo=None, multiple=True),
 ]
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
 
@@ -27,6 +37,14 @@ MERITE_PARAS = [
     "Quatre éditions plus tard, les Balani Awards ont grandi, et une part de ce chemin porte votre empreinte. Votre fidélité, votre loyauté et votre dévouement sont un exemple pour toute l'équipe.",
     "Cette attestation de mérite n'est qu'un modeste témoignage de tout ce que nous vous devons. Du fond du cœur, merci.",
 ]
+
+def texte_multiple(sal):
+    return (f"{sal}, dès la première édition, vous avez accompagné les Balani Awards de multiples façons, et vous "
+            "ne les avez jamais quittés. Édition après édition, jusqu'à cette 4ᵉ, votre fidélité et votre engagement "
+            "ont porté ce rêve. Recevez ma plus profonde gratitude.")
+
+def paras_merite(accord=""):
+    return [p.replace("vous êtes resté.", "vous êtes resté" + accord + ".") for p in MERITE_PARAS]
 
 def page(salut, prenom, nom, photo, paras=MERITE_PARAS, tag="ATTESTATION DE MÉRITE",
          sous_titre="DE LA 1ʳᵉ À LA 4ᵉ ÉDITION", fonction="", salutation="",
@@ -84,9 +102,15 @@ if __name__ == '__main__':
     ac.ROLE = ROLE
     ac.TEMPLATE = (ac.TEMPLATE.replace('DE RECONNAISSANCE', 'DE MÉRITE')
                    .replace('Attestation de reconnaissance', 'Attestation de mérite'))
-    for n, photo in MERITE:
-        aff, salut, prenom = ac.parse(n)
+    for item in MERITE:
+        d = item if isinstance(item, dict) else dict(nom=item[0], photo=item[1])
+        aff, salut, prenom = ac.parse(d['nom'])
+        sal = d.get('salutation') or f"{salut} {prenom}"
+        ac.ROLE = d.get('role', ROLE)
         slug = 'merite-' + ac.slugify(aff)
-        (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, photo), encoding='utf-8')
+        paras = paras_merite(d.get('accord', ''))
+        (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, d['photo'], paras, fonction=d.get('fonction', ''),
+                                                salutation=d.get('salutation', '')), encoding='utf-8')
+        txt = texte_multiple(sal) if d.get('multiple') else texte(salut, prenom)
         print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Merite_' + ac.slugify(aff).replace('-', '_'),
-                             out, texte(salut, prenom)))
+                             out, txt))
