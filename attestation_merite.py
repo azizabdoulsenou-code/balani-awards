@@ -53,6 +53,20 @@ MERITE = [  # (civilité + nom affiché, photo)
     dict(nom="M. Abdoul Karim DIASSO", photo=None, style="engagement"),
     dict(nom="M. Luc BAMBARA", photo=None, style="engagement", fonction="Promoteur du Festival Voix du Faso au Canada",
          role="PROMOTEUR DU FESTIVAL VOIX DU FASO AU CANADA<br>" + "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="M. Mahamadou ZOUGOURI", photo=None,
+         salutation="Camarade DG BTIS IMMO INTERNATIONAL",
+         fonction="DG BTIS IMMO INTERNATIONAL · Partenaire traditionnel des Balani Awards",
+         role="DG BTIS IMMO INTERNATIONAL<br>" + "PARTENAIRE TRADITIONNEL DES BALANI AWARDS · DEPUIS LA 1ʳᵉ ÉDITION",
+         texte=("Camarade DG BTIS IMMO INTERNATIONAL, partenaire traditionnel des Balani Awards depuis la première "
+                "édition, vous nous avez accompagnés avec une fidélité constante, édition après édition, jusqu'à "
+                "cette 4ᵉ. Pour cet engagement rare, recevez ma plus profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, ainsi qu'à BTIS IMMO INTERNATIONAL, nos plus sincères remerciements.",
+             "Depuis la toute première édition, BTIS IMMO INTERNATIONAL se tient aux côtés des Balani Awards. Édition après édition, votre accompagnement ne s'est jamais démenti, et vous êtes devenus un partenaire traditionnel de notre aventure.",
+             "Une telle fidélité est rare. Elle témoigne d'une confiance profonde dans notre vision, et une part de chacune de nos réussites, jusqu'à cette 4ᵉ édition, vous revient.",
+             "Cette attestation de mérite est le témoignage de notre profonde reconnaissance. Les Balani Awards forment le vœu que ce partenariat se poursuive et se renforce lors des prochaines éditions.",
+         ],
+         cloture="Veuillez agréer, Camarade DG, l'expression de ma haute considération et de ma profonde gratitude."),
 ]
 ROLE_ENGAGEMENT = "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
@@ -155,7 +169,8 @@ if __name__ == '__main__':
         paras = d.get('paras') or (PARAS_ENGAGEMENT if eng else paras_merite(d.get('accord', '')))
         (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, d['photo'], paras, fonction=d.get('fonction', ''),
                                                 salutation=d.get('salutation', ''),
-                                                sous_titre="4ᵉ ÉDITION · 2026" if eng else "DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
+                                                sous_titre="4ᵉ ÉDITION · 2026" if eng else "DE LA 1ʳᵉ À LA 4ᵉ ÉDITION",
+                                                **({'cloture': d['cloture']} if d.get('cloture') else {})),
                                            encoding='utf-8')
         if d.get('texte'):
             txt = d['texte']
