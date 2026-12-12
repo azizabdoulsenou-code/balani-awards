@@ -97,7 +97,7 @@ REMERCIEMENTS = [
          ],
          cloture=CLOTURE_TPL.format("Camarade PDG")),
     dict(nom="Commandant WATTAO", titre="RECONNAISSANCE",
-         fonction="Chef d'escadron de la FORSATEC", role="CHEF D'ESCADRON DE LA FORSATEC",
+         fonction="Chef d'escadron de la FORSATEC Hôrônya", role="CHEF D'ESCADRON DE LA FORSATEC HÔRÔNYA",
          photo=None,
          salutation="Mon Commandant",
          texte=("Mon Commandant, pour votre engagement sans faille et le remarquable travail de sécurisation "
@@ -105,7 +105,7 @@ REMERCIEMENTS = [
                 "quiétude des populations, recevez l'expression de ma profonde gratitude et de mon plus grand respect."),
          paras=[
              "Au nom du Commissariat Général des Balani Awards, j'ai l'honneur de vous adresser, avec tout le respect qui sied à votre rang et à votre mission, l'expression de notre profonde gratitude.",
-             "En votre qualité de Chef d'escadron de la FORSATEC, vous conduisez avec vos hommes un travail de sécurisation remarquable sur l'ensemble du territoire national. Par votre courage, votre abnégation et votre sens du devoir, vous contribuez chaque jour à préserver la paix et la quiétude des populations.",
+             "En votre qualité de Chef d'escadron de la FORSATEC Hôrônya, vous conduisez avec vos hommes un travail de sécurisation remarquable sur l'ensemble du territoire national. Par votre courage, votre abnégation et votre sens du devoir, vous contribuez chaque jour à préserver la paix et la quiétude des populations.",
              "C'est grâce à cet engagement de tous les instants que des événements comme les Balani Awards peuvent se tenir dans la sérénité, et que la culture peut continuer de rassembler et de faire rayonner notre pays.",
              "Les Balani Awards vous rendent un hommage respectueux, ainsi qu'à l'ensemble des hommes et des femmes engagés à vos côtés pour la sécurité de notre patrie.",
          ],
