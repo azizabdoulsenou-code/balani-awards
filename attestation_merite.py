@@ -14,8 +14,20 @@ MERITE = [  # (civilité + nom affiché, photo)
     ("M. Hamed Baki DIANÉ", "merite-hamed-baki-diane.jpg"),
     ("M. Abdoul Aziz SENOU", "merite-abdoul-aziz-senou.jpg"),
     # 12/12 : accompagnement multiple depuis la 1re édition (texte « multiple »), pas de photo fournie
-    dict(nom="Association Woka Kuma", photo=None, accord="s", multiple=True,
-         salutation="Chers membres de l'Association Woka Kuma"),
+    dict(nom="Association Woka Kuma", photo=None, accord="s",
+         salutation="Chers membres de l'Association Woka Kuma",
+         role="WOKA KUMA FESTIVAL (BERLIN – BURKINA)<br>" + "AU SERVICE DU RAYONNEMENT DE LA CULTURE BURKINABÈ",
+         fonction="Woka Kuma Festival (Berlin – Burkina)",
+         texte=("Chers membres de l'Association Woka Kuma, à travers le Woka Kuma Festival (Berlin – Burkina) et "
+                "toutes vos actions pour mettre en lumière nos artistes et nos acteurs culturels, vous faites rayonner "
+                "la culture burkinabè bien au-delà de nos frontières. Recevez ma plus profonde gratitude."),
+         paras=[
+             "Au nom du Commissariat Général des Balani Awards, je tiens à vous adresser nos plus vives félicitations et notre profonde gratitude.",
+             "À travers le Woka Kuma Festival, qui relie Berlin et le Burkina Faso, vous offrez à nos artistes et à nos acteurs culturels une scène et une visibilité qui dépassent nos frontières.",
+             "Par toutes les actions que vous menez pour mettre en lumière les talents burkinabè, vous contribuez avec force au rayonnement de notre culture dans le monde. Votre engagement est un exemple et une fierté pour nous tous.",
+             "Les Balani Awards sont honorés de vous compter à leurs côtés, et vous remercient pour l'accompagnement fidèle que vous leur apportez depuis la première édition.",
+             "Cette attestation de mérite n'est qu'un modeste témoignage de notre reconnaissance. Du fond du cœur, merci.",
+         ]),
     dict(nom="M. Omar PARE", photo=None, multiple=True, fonction="dit « Le Monument »",
          role="DIT « LE MONUMENT »<br>" + "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
     dict(nom="M. Dramane TRAORÉ", photo=None, multiple=True, fonction="dit « Paolo »",
@@ -140,11 +152,18 @@ if __name__ == '__main__':
         eng = d.get('style') == 'engagement'
         ac.ROLE = d.get('role', ROLE_ENGAGEMENT if eng else ROLE)
         slug = 'merite-' + ac.slugify(aff)
-        paras = PARAS_ENGAGEMENT if eng else paras_merite(d.get('accord', ''))
+        paras = d.get('paras') or (PARAS_ENGAGEMENT if eng else paras_merite(d.get('accord', '')))
         (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, d['photo'], paras, fonction=d.get('fonction', ''),
                                                 salutation=d.get('salutation', ''),
                                                 sous_titre="4ᵉ ÉDITION · 2026" if eng else "DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
                                            encoding='utf-8')
-        txt = texte_engagement(sal) if eng else (texte_multiple(sal) if d.get('multiple') else texte(salut, prenom))
+        if d.get('texte'):
+            txt = d['texte']
+        elif eng:
+            txt = texte_engagement(sal)
+        elif d.get('multiple'):
+            txt = texte_multiple(sal)
+        else:
+            txt = texte(salut, prenom)
         print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Merite_' + ac.slugify(aff).replace('-', '_'),
                              out, txt))
