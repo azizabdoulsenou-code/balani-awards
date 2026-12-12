@@ -23,7 +23,24 @@ MERITE = [  # (civilité + nom affiché, photo)
     dict(nom="Mme Mawa TRAORÉ", photo=None, accord="e", multiple=True, fonction="PDG Restaurant Cactus Atiéké Super",
          role="PDG RESTAURANT CACTUS ATIÉKÉ SUPER<br>" + "FIDÈLE ACTRICE DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
     dict(nom="M. Drissa BARRO", photo=None, multiple=True),
+    # 12/12 (2) : mérite « engagement » (sans affirmer « depuis la 1re édition »), pas de photo
+    dict(nom="M. Gaoussou ZALA", photo=None, style="engagement"),
+    dict(nom="M. Aziz BARRO", photo=None, style="engagement", fonction="PDG Pek Drink",
+         role="PDG PEK DRINK<br>ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="M. Alou FOFANA", photo=None, style="engagement"),
+    dict(nom="Orodara TV", photo=None, style="engagement", salutation="Chère équipe d'Orodara TV",
+         role="ENGAGÉE POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="M. Emanuel KONATE", photo=None, style="engagement",
+         fonction="Président de la Délégation Spéciale de la commune d'Orodara",
+         salutation="Camarade Président de la Délégation Spéciale",
+         role="PRÉSIDENT DE LA DÉLÉGATION SPÉCIALE DE LA COMMUNE D'ORODARA<br>ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="M. Saïdou SAKIRA", photo=None, style="engagement",
+         fonction="Haut-Commissaire de la province du Kénédougou",
+         salutation="Camarade Haut-Commissaire",
+         role="HAUT-COMMISSAIRE DE LA PROVINCE DU KÉNÉDOUGOU<br>ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
+    dict(nom="M. Abdoul Karim DIASSO", photo=None, style="engagement"),
 ]
+ROLE_ENGAGEMENT = "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
 
 def texte(salut, prenom):
@@ -42,6 +59,18 @@ def texte_multiple(sal):
     return (f"{sal}, dès la première édition, vous avez accompagné les Balani Awards de multiples façons, et vous "
             "ne les avez jamais quittés. Édition après édition, jusqu'à cette 4ᵉ, votre fidélité et votre engagement "
             "ont porté ce rêve. Recevez ma plus profonde gratitude.")
+
+def texte_engagement(sal):
+    return (f"{sal}, par votre engagement, votre disponibilité et votre accompagnement sous de multiples formes, "
+            "vous avez apporté une contribution remarquable à la réussite des Balani Awards, et tout "
+            "particulièrement de cette 4ᵉ édition. Recevez ma plus profonde gratitude.")
+
+PARAS_ENGAGEMENT = [
+    "Au nom du Commissariat Général des Balani Awards, je tiens à vous adresser mes plus sincères remerciements.",
+    "Par votre engagement, votre disponibilité et votre accompagnement sous de multiples formes, vous avez apporté une contribution précieuse à la réussite des Balani Awards, et tout particulièrement de cette 4ᵉ édition.",
+    "Cette attestation de mérite est le témoignage de notre profonde reconnaissance. Votre soutien nous honore, et il nous engage à faire toujours mieux.",
+    "Les Balani Awards forment le vœu de vous compter encore à leurs côtés lors des prochaines éditions.",
+]
 
 def paras_merite(accord=""):
     return [p.replace("vous êtes resté.", "vous êtes resté" + accord + ".") for p in MERITE_PARAS]
@@ -106,11 +135,14 @@ if __name__ == '__main__':
         d = item if isinstance(item, dict) else dict(nom=item[0], photo=item[1])
         aff, salut, prenom = ac.parse(d['nom'])
         sal = d.get('salutation') or f"{salut} {prenom}"
-        ac.ROLE = d.get('role', ROLE)
+        eng = d.get('style') == 'engagement'
+        ac.ROLE = d.get('role', ROLE_ENGAGEMENT if eng else ROLE)
         slug = 'merite-' + ac.slugify(aff)
-        paras = paras_merite(d.get('accord', ''))
+        paras = PARAS_ENGAGEMENT if eng else paras_merite(d.get('accord', ''))
         (ROOT / f'{slug}.html').write_text(page(salut, prenom, aff, d['photo'], paras, fonction=d.get('fonction', ''),
-                                                salutation=d.get('salutation', '')), encoding='utf-8')
-        txt = texte_multiple(sal) if d.get('multiple') else texte(salut, prenom)
+                                                salutation=d.get('salutation', ''),
+                                                sous_titre="4ᵉ ÉDITION · 2026" if eng else "DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"),
+                                           encoding='utf-8')
+        txt = texte_engagement(sal) if eng else (texte_multiple(sal) if d.get('multiple') else texte(salut, prenom))
         print(ac.attestation(aff, ac.BASE + slug + '.html', 'Attestation_Merite_' + ac.slugify(aff).replace('-', '_'),
                              out, txt))
