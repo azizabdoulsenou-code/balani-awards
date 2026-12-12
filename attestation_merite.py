@@ -67,6 +67,9 @@ MERITE = [  # (civilité + nom affiché, photo)
              "Cette attestation de mérite est le témoignage de notre profonde reconnaissance. Les Balani Awards forment le vœu que ce partenariat se poursuive et se renforce lors des prochaines éditions.",
          ],
          cloture="Veuillez agréer, Camarade DG, l'expression de ma haute considération et de ma profonde gratitude."),
+    dict(nom="Dr Yacouba GUIBO", photo=None, style="engagement", salutation="Cher Docteur",
+         fonction="Fondateur du Complexe Scolaire TOULO à Tougan",
+         role="FONDATEUR DU COMPLEXE SCOLAIRE TOULO À TOUGAN<br>" + "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"),
 ]
 ROLE_ENGAGEMENT = "ENGAGÉ POUR LA RÉUSSITE DES BALANI AWARDS · 4ᵉ ÉDITION"
 ROLE = "FIDÈLE ACTEUR DES BALANI AWARDS · DE LA 1ʳᵉ À LA 4ᵉ ÉDITION"
